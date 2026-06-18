@@ -1,0 +1,27 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.eggs/
+build/
+dist/
+.venv/
+venv/
+
+# Testing & coverage
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Generated sample / reports
+sample/
+*.local.json
+report.md
+report.json
+
+# OS / Editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
