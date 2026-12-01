@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="320" viewBox="0 0 880 320" role="img" aria-label="Animated terminal demo of blue-kql-hunt hunting sample M365 and Entra ID logs">
+  <style><![CDATA[
+    .l1 { animation: r1 8s linear infinite; }
+    .l2 { animation: r2 8s linear infinite; }
+    .l3 { animation: r3 8s linear infinite; }
+    .l4 { animation: r4 8s linear infinite; }
+    .l5 { animation: r5 8s linear infinite; }
+    .l6 { animation: r6 8s linear infinite; }
+    .l7 { animation: r7 8s linear infinite; }
+    .cur { animation: blink 1s steps(1, end) infinite; }
+    @keyframes r1 { 0% { opacity: 0; } 2% { opacity: 1; } 92% { opacity: 1; } 96% { opacity: 0; } 100% { opacity: 0; } }
+    @keyframes r2 { 0%, 7% { opacity: 0; } 8%, 92% { opacity: 1; } 96%, 100% { opacity: 0; } }
+    @keyframes r3 { 0%, 14.5% { opacity: 0; } 15.5%, 92% { opacity: 1; } 96%, 100% { opacity: 0; } }
+    @keyframes r4 { 0%, 22% { opacity: 0; } 23%, 92% { opacity: 1; } 96%, 100% { opacity: 0; } }
+    @keyframes r5 { 0%, 29.5% { opacity: 0; } 30.5%, 92% { opacity: 1; } 96%, 100% { opacity: 0; } }
+    @keyframes r6 { 0%, 37% { opacity: 0; } 38%, 92% { opacity: 1; } 96%, 100% { opacity: 0; } }
+    @keyframes r7 { 0%, 44.5% { opacity: 0; } 45.5%, 92% { opacity: 1; } 96%, 100% { opacity: 0; } }
+    @keyframes blink { 0%, 49% { opacity: 1; } 50%, 100% { opacity: 0; } }
+  ]]></style>
+  <rect width="880" height="320" rx="12" fill="#ffffff"/>
+  <rect x="16" y="16" width="848" height="288" rx="10" fill="#f6f8fa" stroke="#d0d7de" stroke-width="1"/>
+
+  <circle cx="36" cy="34" r="5" fill="#cf222e"/>
+  <circle cx="54" cy="34" r="5" fill="#9a6700"/>
+  <circle cx="72" cy="34" r="5" fill="#1a7f37"/>
+  <text x="92" y="38" fill="#1f2328" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="600">blue-kql-hunt — Terminal Demo</text>
+  <rect x="668" y="24" width="180" height="20" rx="10" fill="#0969da" fill-opacity="0.15" stroke="#0969da" stroke-opacity="0.4" stroke-width="1"/>
+  <text x="758" y="38" text-anchor="middle" fill="#0969da" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10" font-weight="600">BLUE TEAM · SENTINEL / ENTRA</text>
+  <line x1="16" y1="52" x2="864" y2="52" stroke="#d0d7de" stroke-width="1"/>
+
+  <text class="l1" x="32" y="80" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12"><tspan fill="#1a7f37">$ </tspan><tspan fill="#1f2328">blue-kql-hunt hunt --logs ./sample/logs.json --md report.md --json report.json</tspan></text>
+  <text class="l2" x="32" y="112" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12"><tspan fill="#0969da">Hunt complete: </tspan><tspan fill="#1f2328">8 events analyzed, 5 alerts, 3 prioritized incidents.</tspan></text>
+  <text class="l3" x="32" y="144" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12"><tspan fill="#cf222e">[CRITICAL] </tspan><tspan fill="#1f2328">INC-0001 (Risk 100/100) </tspan><tspan fill="#0969da">alice.chen@contoso.com </tspan><tspan fill="#57606a">— AiTM + Session Replay</tspan></text>
+  <text class="l4" x="32" y="170" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12"><tspan fill="#57606a">           MITRE ATT&amp;CK: </tspan><tspan fill="#8250df">T1557, T1539, T1114.003, T1564.008</tspan></text>
+  <text class="l5" x="32" y="200" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12"><tspan fill="#cf222e">[CRITICAL] </tspan><tspan fill="#1f2328">INC-0002 (Risk 100/100) </tspan><tspan fill="#0969da">carol.diaz@contoso.com </tspan><tspan fill="#57606a">— Malicious OAuth Consent</tspan></text>
+  <text class="l6" x="32" y="226" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12"><tspan fill="#57606a">           MITRE ATT&amp;CK: </tspan><tspan fill="#8250df">T1550.001, T1098.003 </tspan><tspan fill="#57606a">| </tspan><tspan fill="#9a6700">[HIGH] </tspan><tspan fill="#1f2328">INC-0003 bob.martin </tspan><tspan fill="#8250df">(T1078.004)</tspan></text>
+  <text class="l7" x="32" y="258" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12"><tspan fill="#1a7f37">Reports written: </tspan><tspan fill="#1f2328">report.md (Responder Containment Plan) &amp; report.json</tspan></text>
+
+  <text x="32" y="288" fill="#1a7f37" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12" font-weight="600">$</text>
+  <rect class="cur" x="46" y="277" width="7" height="14" rx="1" fill="#1f2328"/>
+</svg>

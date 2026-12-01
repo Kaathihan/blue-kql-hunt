@@ -105,6 +105,19 @@ Markdown report written to: report.md
 JSON report written to: report.json
 ```
 
+## Animated Terminal Demo
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/demo-dark.svg">
+  <img alt="blue-kql-hunt animated terminal demo" src="assets/demo-light.svg" width="100%">
+</picture>
+
+## Runnable Examples
+
+- **Bash (Linux / macOS)**: [`examples/demo.sh`](examples/demo.sh) — generates sample telemetry in `/tmp/blue-kql-hunt-demo` and runs `hunt`
+- **PowerShell (Windows)**: [`examples/demo.ps1`](examples/demo.ps1) — generates sample telemetry in `$env:TEMP\blue-kql-hunt-demo` and runs `hunt`
+- **Sample Output Report**: [`examples/sample-hunt-report.md`](examples/sample-hunt-report.md) — real Markdown triage & Responder Containment Plan generated from the sample bundle
+
 ## Field Use Cases
 
 ### 1. Rapid BEC & AiTM Triage from Offline M365 Exports
