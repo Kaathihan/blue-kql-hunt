@@ -3,6 +3,11 @@
 [![CI](https://github.com/Kaathihan/blue-kql-hunt/actions/workflows/ci.yml/badge.svg)](https://github.com/Kaathihan/blue-kql-hunt/actions/workflows/ci.yml)
 [![CodeQL](https://github.com/Kaathihan/blue-kql-hunt/actions/workflows/codeql.yml/badge.svg)](https://github.com/Kaathihan/blue-kql-hunt/actions/workflows/codeql.yml)
 
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/hero-dark.svg">
+  <img alt="blue-kql-hunt preview" src="assets/hero-light.svg" width="100%">
+</picture>
+
 **Blue Team Microsoft Sentinel / Defender XDR Detection & Incident Triage Workbench**
 
 `blue-kql-hunt` is a zero-dependency, stdlib-only Python CLI workbench for hunting Microsoft 365, Entra ID, and Defender XDR / Sentinel telemetry. It evaluates declarative and analytic detection rules, correlates related alerts into prioritized incidents by identity and network entity, maps findings to MITRE ATT&CK, and generates actionable Responder Containment Plans.
@@ -99,6 +104,34 @@ Hunt complete: 8 events analyzed, 5 alerts, 3 prioritized incidents.
 Markdown report written to: report.md
 JSON report written to: report.json
 ```
+
+## Field Use Cases
+
+### 1. Rapid BEC & AiTM Triage from Offline M365 Exports
+- **Scenario**: An executive reports suspicious sent emails after clicking a phishing link, and the MSP/SOC only has raw Entra ID sign-in and Unified Audit Log JSON exports without a SIEM workspace.
+- **Command**:
+  ```bash
+  .venv/bin/blue-kql-hunt hunt --logs ./incident-logs.json --md containment-plan.md --json triage.json
+  ```
+- **Outcome**: Correlates the AiTM session replay (`T1557`, `T1539`) and hidden inbox forwarding rule (`T1114.003`, `T1564.008`) into a single `CRITICAL` incident (`INC-0001`) with a prioritized Responder Containment Plan.
+
+### 2. Live Read-Only Entra ID Sweep During Active Incident Response
+- **Scenario**: Responders need to check the last 100 sign-in and directory audit events for illicit OAuth consent grants or MFA tampering using a scoped read-only Microsoft Graph token.
+- **Command**:
+  ```bash
+  export GRAPH_TOKEN="<read-only-entra-audit-bearer-token>"
+  .venv/bin/blue-kql-hunt fetch-graph --out ./live-logs.json --top 100
+  .venv/bin/blue-kql-hunt hunt --logs ./live-logs.json --min-severity high --md live-triage.md
+  ```
+- **Outcome**: Pulls live `/auditLogs/signIns` and `/auditLogs/directoryAudits` without touching disk with credentials, surfacing high-risk OAuth grants (`T1550.001`) and security info changes (`T1556.006`).
+
+### 3. Custom YAML Rule Hunting for MSP Tenant Audits
+- **Scenario**: A Blue Team analyst wants to apply organization-specific YAML detection rules across archived Defender XDR / Sentinel JSON exports.
+- **Command**:
+  ```bash
+  .venv/bin/blue-kql-hunt hunt --logs ./archive-logs.json --rules ./custom-rules.yaml --md audit-report.md
+  ```
+- **Outcome**: Evaluates ReDoS-safe custom rules alongside built-in analytics and outputs an executive-ready Markdown report with MITRE ATT&CK technique mappings.
 
 ## Testing
 
